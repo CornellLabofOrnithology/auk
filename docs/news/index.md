@@ -1,6 +1,16 @@
 # Changelog
 
+## auk 0.10.1
+
+- auk_rollup() gains a `drop_domestic` argument. Version 0.10.0 started
+  always dropping “domestic”/feral taxa (e.g. feral pigeons); the
+  default (`drop_domestic = FALSE`) now restores the pre-0.10.0 behavior
+  of rolling them up into their parent species, and
+  `drop_domestic = TRUE` removes them
+
 ## auk 0.10.0
+
+CRAN release: 2026-11-19
 
 - update to 2026 eBird taxonomy
 - update to v2 of the eBird API and httr2 (PR
@@ -15,9 +25,6 @@
 - auk_unique() now always adds an effort_disagreement column flagging
   shared checklists whose members disagreed on effort fields (issue
   [\#99](https://github.com/CornellLabofOrnithology/auk/issues/99))
-- fix auk_rollup() incorrectly rolling up “domestic”/feral taxa
-  (e.g. feral pigeons) into their wild parent species, since they share
-  the same scientific_name
 - fix auk_rollup() silently stripping the “unique” attribute set by
   auk_unique(), which could cause auk_zerofill(unique = FALSE) to fail
   with a misleading error, or auk_zerofill() to needlessly redo

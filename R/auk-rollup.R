@@ -14,6 +14,10 @@
 #'   [read_ebd()]
 #' @param drop_higher logical; whether to remove taxa above species during the
 #'   rollup process, e.g. "spuhs" like "duck sp.".
+#' @param drop_domestic logical; whether to remove domestic and feral taxa
+#'   (category `"domestic"`, e.g. Mallard (Domestic type)) instead of rolling
+#'   them up to their parent species. Defaults to `FALSE`, in which case
+#'   domestic records are combined with the wild-type species.
 #'
 #' @details When rolling observations up to species level the observed counts
 #'   are summed across any taxa that resolve to the same species. However, if
@@ -45,7 +49,8 @@
 #'   Mallard (hybrid). Dropped by `auk_rollup()`.
 #'   - **Domestic:** Distinctly-plumaged domesticated varieties that may be
 #'   free-flying (these do not count on personal lists) e.g., Mallard (Domestic
-#'   type). Dropped by `auk_rollup()`.
+#'   type). Rolled up to the parent species by default, since they share its
+#'   scientific name; dropped if `drop_domestic = TRUE`.
 #'
 #'   The rollup process is based on the eBird taxonomy, which is updated once a
 #'   year in August. The `auk` package includes a copy of the eBird taxonomy,
@@ -86,10 +91,11 @@
 #' ebd_ru |>
 #'   filter(common_name == "Yellow-rumped Warbler") |>
 #'   select(checklist_id, category, common_name, observation_count)
-auk_rollup <- function(x, drop_higher = TRUE) {
+auk_rollup <- function(x, drop_higher = TRUE, drop_domestic = FALSE) {
   assertthat::assert_that(
     is.data.frame(x),
-    "scientific_name" %in% names(x)
+    "scientific_name" %in% names(x),
+    assertthat::is.flag(drop_domestic)
   )
 
   # return as is if already run
@@ -108,11 +114,10 @@ auk_rollup <- function(x, drop_higher = TRUE) {
     cid <- "sampling_event_identifier"
   }
 
-  # domestic/feral taxa are always dropped, regardless of drop_higher. Their
-  # scientific_name is identical to the parent species (eBird stores the
-  # domestic-specific name in subspecies_scientific_name instead), so they
-  # can't be excluded via the taxonomy join below and must be removed here
-  if ("category" %in% names(x)) {
+  # domestic/feral taxa share the scientific_name of the parent species (eBird
+  # stores the domestic-specific name in subspecies_scientific_name), so they
+  # roll up to the species unless explicitly removed here
+  if (drop_domestic && "category" %in% names(x)) {
     x <- x[is.na(x$category) | x$category != "domestic", ]
   }
 

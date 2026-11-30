@@ -14,7 +14,7 @@ calls `ebd_rollup()` when importing an eBird data file.
 ## Usage
 
 ``` r
-auk_rollup(x, drop_higher = TRUE)
+auk_rollup(x, drop_higher = TRUE, drop_domestic = FALSE)
 ```
 
 ## Arguments
@@ -28,6 +28,13 @@ auk_rollup(x, drop_higher = TRUE)
 
   logical; whether to remove taxa above species during the rollup
   process, e.g. "spuhs" like "duck sp.".
+
+- drop_domestic:
+
+  logical; whether to remove domestic and feral taxa (category
+  `"domestic"`, e.g. Mallard (Domestic type)) instead of rolling them up
+  to their parent species. Defaults to `FALSE`, in which case domestic
+  records are combined with the wild-type species.
 
 ## Value
 
@@ -76,7 +83,8 @@ follows:
 
 - **Domestic:** Distinctly-plumaged domesticated varieties that may be
   free-flying (these do not count on personal lists) e.g., Mallard
-  (Domestic type). Dropped by `auk_rollup()`.
+  (Domestic type). Rolled up to the parent species by default, since
+  they share its scientific name; dropped if `drop_domestic = TRUE`.
 
 The rollup process is based on the eBird taxonomy, which is updated once
 a year in August. The `auk` package includes a copy of the eBird

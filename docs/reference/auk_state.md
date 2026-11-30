@@ -94,7 +94,7 @@ system.file("extdata/ebd-sample.txt", package = "auk") |>
   auk_ebd() |>
   auk_state(states)
 #> Input 
-#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmp0dRjyt/temp_libpath1423460f7acc9/auk/extdata/ebd-sample.txt 
+#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/ebd-sample.txt 
 #> 
 #> Output 
 #>   Filters not executed
@@ -122,7 +122,7 @@ system.file("extdata/ebd-sample.txt", package = "auk") |>
 ebd <- auk_ebd(system.file("extdata/ebd-sample.txt", package = "auk"))
 auk_state(ebd, states)
 #> Input 
-#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmp0dRjyt/temp_libpath1423460f7acc9/auk/extdata/ebd-sample.txt 
+#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/ebd-sample.txt 
 #> 
 #> Output 
 #>   Filters not executed

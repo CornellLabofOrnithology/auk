@@ -23,7 +23,7 @@ eBird data file.'><meta property="og:image" content="https://cornelllabofornitho
 
     <a class="navbar-brand me-2" href="../index.html">auk</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@ eBird data file.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">auk_rollup</span><span class="op">(</span><span class="va">x</span>, drop_higher <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">auk_rollup</span><span class="op">(</span><span class="va">x</span>, drop_higher <span class="op">=</span> <span class="cn">TRUE</span>, drop_domestic <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -83,6 +83,13 @@ eBird data file.</p>
 <dt id="arg-drop-higher">drop_higher<a class="anchor" aria-label="anchor" href="#arg-drop-higher"></a></dt>
 <dd><p>logical; whether to remove taxa above species during the
 rollup process, e.g. "spuhs" like "duck sp.".</p></dd>
+
+
+<dt id="arg-drop-domestic">drop_domestic<a class="anchor" aria-label="anchor" href="#arg-drop-domestic"></a></dt>
+<dd><p>logical; whether to remove domestic and feral taxa
+(category <code>"domestic"</code>, e.g. Mallard (Domestic type)) instead of rolling
+them up to their parent species. Defaults to <code>FALSE</code>, in which case
+domestic records are combined with the wild-type species.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -118,7 +125,8 @@ Duck/Mallard). Dropped by <code>auk_rollup()</code>.</p></li>
 Mallard (hybrid). Dropped by <code>auk_rollup()</code>.</p></li>
 <li><p><strong>Domestic:</strong> Distinctly-plumaged domesticated varieties that may be
 free-flying (these do not count on personal lists) e.g., Mallard (Domestic
-type). Dropped by <code>auk_rollup()</code>.</p></li>
+type). Rolled up to the parent species by default, since they share its
+scientific name; dropped if <code>drop_domestic = TRUE</code>.</p></li>
 </ul><p>The rollup process is based on the eBird taxonomy, which is updated once a
 year in August. The <code>auk</code> package includes a copy of the eBird taxonomy,
 current at the time of release; however, if the EBD and <code>auk</code> versions are

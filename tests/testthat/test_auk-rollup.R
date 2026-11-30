@@ -48,23 +48,21 @@ test_that("auk_rollup keeps higher taxa", {
   expect_true(all(!dropped_cols %in% names(ebd_ru)))
 })
 
-test_that("auk_rollup drops domestic/feral taxa", {
+test_that("auk_rollup() rolls up domestic taxa unless drop_domestic = TRUE", {
   ebd <- system.file("extdata/ebd-rollup-ex.txt", package = "auk") |>
     read_ebd(rollup = FALSE)
   domestic <- ebd[ebd$category == "domestic", ]
   expect_gt(nrow(domestic), 0)
-  # these checklists only reported the domestic form, with no co-occurring
-  # wild-type record, so, unlike other sub-species categories, they should
-  # disappear entirely rather than roll up to a "species" record
 
-  # domestic taxa share their scientific name with the parent species, so
-  # dropping them correctly relies on checking the category column, not just
-  # matching names against the taxonomy
   ebd_ru <- auk_rollup(ebd)
-  expect_false(any(domestic$checklist_id %in% ebd_ru$checklist_id))
+  expect_true(any(domestic$checklist_id %in% ebd_ru$checklist_id))
 
-  ebd_ru_higher <- auk_rollup(ebd, drop_higher = FALSE)
-  expect_false(any(domestic$checklist_id %in% ebd_ru_higher$checklist_id))
+  ebd_drop <- auk_rollup(ebd, drop_domestic = TRUE)
+  expect_false(any(domestic$checklist_id %in% ebd_drop$checklist_id))
+  ebd_drop_higher <- auk_rollup(ebd, drop_higher = FALSE, drop_domestic = TRUE)
+  expect_false(any(domestic$checklist_id %in% ebd_drop_higher$checklist_id))
+
+  expect_error(auk_rollup(ebd, drop_domestic = "yes"))
 })
 
 test_that("auk_rollup preserves the unique attribute set by auk_unique()", {

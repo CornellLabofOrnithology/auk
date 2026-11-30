@@ -4,7 +4,7 @@
 \alias{auk_rollup}
 \title{Roll up eBird taxonomy to species}
 \usage{
-auk_rollup(x, drop_higher = TRUE)
+auk_rollup(x, drop_higher = TRUE, drop_domestic = FALSE)
 }
 \arguments{
 \item{x}{data.frame; data frame of eBird data, typically as imported by
@@ -12,6 +12,11 @@ auk_rollup(x, drop_higher = TRUE)
 
 \item{drop_higher}{logical; whether to remove taxa above species during the
 rollup process, e.g. "spuhs" like "duck sp.".}
+
+\item{drop_domestic}{logical; whether to remove domestic and feral taxa
+(category \code{"domestic"}, e.g. Mallard (Domestic type)) instead of rolling
+them up to their parent species. Defaults to \code{FALSE}, in which case
+domestic records are combined with the wild-type species.}
 }
 \value{
 A data frame of the eBird data with taxonomic rollup applied.
@@ -58,7 +63,8 @@ Duck/Mallard). Dropped by \code{auk_rollup()}.
 Mallard (hybrid). Dropped by \code{auk_rollup()}.
 \item \strong{Domestic:} Distinctly-plumaged domesticated varieties that may be
 free-flying (these do not count on personal lists) e.g., Mallard (Domestic
-type). Dropped by \code{auk_rollup()}.
+type). Rolled up to the parent species by default, since they share its
+scientific name; dropped if \code{drop_domestic = TRUE}.
 }
 
 The rollup process is based on the eBird taxonomy, which is updated once a

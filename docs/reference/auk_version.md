@@ -41,7 +41,7 @@ Other helpers:
 ``` r
 auk_version()
 #> $auk_version
-#> [1] "auk 0.10.0"
+#> [1] "auk 0.10.1"
 #> 
 #> $ebd_version
 #> [1] "2026-11-27"

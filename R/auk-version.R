@@ -22,7 +22,7 @@
 #' auk_version()
 auk_version <- function() {
   list(
-    auk_version = "auk 0.10.0",
+    auk_version = "auk 0.10.1",
     ebd_version = as.Date("2026-11-27", "%Y-%m-%d"),
     taxonomy_version = 2026
   )
