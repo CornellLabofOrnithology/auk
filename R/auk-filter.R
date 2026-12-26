@@ -235,19 +235,8 @@ auk_filter.auk_ebd <- function(
       select_cols <- "$0"
     }
 
-    # remove species filter
-    s_filters <- x$filters
-    s_filters$species <- character()
-    s_filters$breeding <- FALSE
-    s_filters$exotic <- character()
-    # fix observer filter
-    s_filters$observer <- stringr::str_replace(
-      s_filters$observer,
-      "^obsr",
-      "obs"
-    )
     awk_script_sampling <- awk_translate(
-      filters = s_filters,
+      filters = sampling_filters(x$filters),
       col_idx = x$col_idx_sampling,
       sep = sep,
       select = select_cols
@@ -265,31 +254,13 @@ auk_filter.auk_ebd <- function(
   # run awk
   # ebd sampling
   if (filter_sampling) {
-    exit_code <- system2(
-      awk_path,
-      args = paste0("'", awk_script_sampling, "' '", x$file_sampling, "'"),
-      stdout = file_sampling,
-      stderr = FALSE
-    )
-    if (exit_code != 0) {
-      stop("Error running AWK command.")
-    } else {
-      x$output_sampling <- normalizePath(file_sampling, winslash = "/")
-    }
+    run_awk_filter(awk_path, awk_script_sampling, x$file_sampling, file_sampling)
+    x$output_sampling <- normalizePath(file_sampling, winslash = "/")
   }
 
   # ebd
-  exit_code <- system2(
-    awk_path,
-    args = paste0("'", awk_script, "' '", x$file, "'"),
-    stdout = file,
-    stderr = FALSE
-  )
-  if (exit_code != 0) {
-    stop("Error running AWK command.")
-  } else {
-    x$output <- normalizePath(file, winslash = "/")
-  }
+  run_awk_filter(awk_path, awk_script, x$file, file)
+  x$output <- normalizePath(file, winslash = "/")
   return(x)
 }
 
@@ -374,12 +345,9 @@ auk_filter.auk_sampling <- function(
     select_cols <- "$0"
   }
 
-  # fix observer filter
-  x$filters$observer <- stringr::str_replace(x$filters$observer, "^obsr", "obs")
-
   # create awk script for the sampling event file
   awk_script <- awk_translate(
-    filters = x$filters,
+    filters = sampling_filters(x$filters),
     col_idx = x$col_idx,
     sep = sep,
     select = select_cols
@@ -394,19 +362,42 @@ auk_filter.auk_sampling <- function(
   }
 
   # run awk
-  # ebd
+  run_awk_filter(awk_path, awk_script, x$file, file)
+  x$output <- normalizePath(file, winslash = "/")
+  return(x)
+}
+
+sampling_filters <- function(filters) {
+  # These fields only appear in the observation file.
+  filters$species <- character()
+  filters$breeding <- FALSE
+  filters$exotic <- character()
+  # Sampling files can use either obsr or obs for the same observer.
+  ids <- filters$observer
+  filters$observer <- c(ids, sub("^obsr", "obs", ids))
+  filters
+}
+
+# Keep large filter programs out of the command line.
+run_awk_filter <- function(awk_path, script, input, output) {
+  path <- tempfile(fileext = ".awk")
+  on.exit(unlink(path))
+  writeLines(script, path)
   exit_code <- system2(
     awk_path,
-    args = paste0("'", awk_script, "' '", x$file, "'"),
-    stdout = file,
+    args = c("-f", shQuote(path), shQuote(input)),
+    stdout = output,
     stderr = FALSE
   )
   if (exit_code != 0) {
     stop("Error running AWK command.")
-  } else {
-    x$output <- normalizePath(file, winslash = "/")
   }
-  return(x)
+}
+
+# A single string containing the whole list can exceed mawk's string limit.
+awk_array <- function(name, values) {
+  keys <- encodeString(values, quote = '"')
+  paste0(name, "[", keys, "] = 1", collapse = "\n  ")
 }
 
 awk_translate <- function(filters, col_idx, sep, select) {
@@ -422,12 +413,7 @@ awk_translate <- function(filters, col_idx, sep, select) {
     filter_strings$species_array <- ""
     filter_strings$species <- ""
   } else {
-    # generate list
-    species_list <- paste(filters$species, collapse = "\t")
-    species_array <- "
-    split(\"%s\", speciesValues, \"\t\")
-    for (i in speciesValues) species[speciesValues[i]] = 1"
-    filter_strings$species_array <- sprintf(species_array, species_list)
+    filter_strings$species_array <- awk_array("species", filters$species)
 
     # check in list
     idx <- col_idx$index[col_idx$id == "species"]
@@ -439,12 +425,7 @@ awk_translate <- function(filters, col_idx, sep, select) {
     filter_strings$country_array <- ""
     filter_strings$country <- ""
   } else {
-    # generate list
-    country_list <- paste(filters$country, collapse = "\t")
-    country_array <- "
-    split(\"%s\", countryValues, \"\t\")
-    for (i in countryValues) countries[countryValues[i]] = 1"
-    filter_strings$country_array <- sprintf(country_array, country_list)
+    filter_strings$country_array <- awk_array("countries", filters$country)
 
     # check in list
     idx <- col_idx$index[col_idx$id == "country"]
@@ -456,12 +437,7 @@ awk_translate <- function(filters, col_idx, sep, select) {
     filter_strings$state_array <- ""
     filter_strings$state <- ""
   } else {
-    # generate list
-    state_list <- paste(filters$state, collapse = "\t")
-    state_array <- "
-    split(\"%s\", stateValues, \"\t\")
-    for (i in stateValues) states[stateValues[i]] = 1"
-    filter_strings$state_array <- sprintf(state_array, state_list)
+    filter_strings$state_array <- awk_array("states", filters$state)
 
     # check in list
     idx <- col_idx$index[col_idx$id == "state"]
@@ -473,12 +449,7 @@ awk_translate <- function(filters, col_idx, sep, select) {
     filter_strings$county_array <- ""
     filter_strings$county <- ""
   } else {
-    # generate list
-    county_list <- paste(filters$county, collapse = "\t")
-    county_array <- "
-    split(\"%s\", countyValues, \"\t\")
-    for (i in countyValues) county[countyValues[i]] = 1"
-    filter_strings$county_array <- sprintf(county_array, county_list)
+    filter_strings$county_array <- awk_array("county", filters$county)
 
     # check in list
     idx <- col_idx$index[col_idx$id == "county"]
@@ -694,12 +665,7 @@ awk_translate <- function(filters, col_idx, sep, select) {
     filter_strings$observer_array <- ""
     filter_strings$observer <- ""
   } else {
-    # generate list
-    observer_list <- paste(filters$observer, collapse = "\t")
-    observer_array <- "
-    split(\"%s\", observerValues, \"\t\")
-    for (i in observerValues) observers[observerValues[i]] = 1"
-    filter_strings$observer_array <- sprintf(observer_array, observer_list)
+    filter_strings$observer_array <- awk_array("observers", filters$observer)
 
     # check in list
     idx <- col_idx$index[col_idx$id == "observer"]

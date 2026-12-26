@@ -202,3 +202,47 @@ test_that("auk_filter works with wildcard dates", {
   expect_true(all(month_day >= md_range[1]))
   expect_true(all(month_day <= md_range[2]))
 })
+
+test_that("auk_filter handles large species lists", {
+  f <- system.file("extdata/ebd-sample.txt", package = "auk")
+  species <- with(ebird_taxonomy, scientific_name[category == "species"])
+  filters <- auk_ebd(f) |>
+    auk_species(setdiff(species, "Cyanocorax yncas"))
+  script <- tempfile()
+  out <- tempfile()
+  ebd <- auk_filter(filters, file = out, awk_file = script)
+
+  # mawk rejects string constants that fill its 8192 byte buffer.
+  expect_lt(max(nchar(readLines(script), type = "bytes")), 8192)
+  expect_setequal(
+    unique(read_ebd(ebd)$scientific_name),
+    c("Cyanocitta cristata", "Perisoreus canadensis")
+  )
+  unlink(c(script, out))
+})
+
+test_that("observer filters match both sampling file prefixes", {
+  f <- system.file("extdata/zerofill-ex_ebd.txt", package = "auk")
+  s <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk")
+  lines <- readLines(s, n = 2)
+  ids <- c("obsr123", "obs123", "obsr1234")
+  rows <- vapply(ids, function(id) sub("obsr[0-9]+", id, lines[2]), "")
+  sampling <- tempfile()
+  writeLines(c(lines[1], rows), sampling)
+
+  out <- tempfile()
+  paired <- tempfile()
+  data <- tempfile()
+  auk_sampling(sampling) |>
+    auk_observer(123) |>
+    auk_filter(file = out)
+  auk_ebd(f, sampling) |>
+    auk_observer("obsr123") |>
+    auk_complete() |>
+    auk_filter(file = data, file_sampling = paired)
+
+  expected <- c(lines[1], unname(rows[1:2]))
+  expect_equal(readLines(out), expected)
+  expect_equal(readLines(paired), expected)
+  unlink(c(sampling, out, data, paired))
+})
