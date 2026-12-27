@@ -48,7 +48,6 @@ Invisibly returns the filename of the output file.
 ## See also
 
 Other text:
-[`auk_clean()`](https://cornelllabofornithology.github.io/auk/reference/auk_clean.md),
 [`auk_split()`](https://cornelllabofornithology.github.io/auk/reference/auk_split.md)
 
 ## Examples

@@ -82,12 +82,7 @@ auk_select.auk_ebd <- function(x, select, file, sep = "\t", overwrite = FALSE) {
     list(sep = sep, select = select_cols)
   )
   # run
-  exit_code <- system2(
-    awk_path,
-    args = paste0("'", awk_script, "' '", x$file, "'"),
-    stdout = file,
-    stderr = FALSE
-  )
+  exit_code <- run_awk(awk_path, awk_script, input = x$file, output = file)
   if (exit_code != 0) {
     stop("Error running AWK command.")
   }

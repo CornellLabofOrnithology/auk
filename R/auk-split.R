@@ -123,27 +123,16 @@ auk_split <- function(
   }
 
   # set up species filter
-  sp_condition <- paste0(
-    "$",
-    sp_col,
-    " == \"",
-    species_clean,
-    "\"",
-    collapse = " || "
-  )
+  sp_array <- awk_array("split_species", species_clean)
 
   # construct awk command
   awk <- str_interp(
     awk_split,
-    list(sep = sep, col = sp_col, condition = sp_condition, prefix = prefix)
+    list(sep = sep, col = sp_col, species_array = sp_array, prefix = prefix)
   )
 
   # run command
-  exit_code <- system2(
-    awk_path,
-    args = paste0("'", awk, "' '", file, "'"),
-    stderr = FALSE
-  )
+  exit_code <- run_awk(awk_path, awk, input = file)
   if (exit_code == 0) {
     f_sp
   } else {
@@ -155,9 +144,11 @@ awk_split <- "
 BEGIN {
   FS = \"${sep}\"
   OFS = \"${sep}\"
+
+  ${species_array}
 }
 {
-  if (${condition}) {
+  if ($${col} in split_species) {
     species = $${col}
     gsub(/[^a-zA-Z]/, \"_\", species)
     species = \"${prefix}\"species\".txt\"

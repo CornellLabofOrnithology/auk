@@ -4,6 +4,11 @@
   always dropping "domestic"/feral taxa (e.g. feral pigeons); the default
   (`drop_domestic = FALSE`) now restores the pre-0.10.0 behavior of rolling
   them up into their parent species, and `drop_domestic = TRUE` removes them
+- fix auk_filter() and auk_split() failing with large species lists, e.g.
+  with mawk or on Linux (issue #33, PR #100)
+- fix auk_observer() filters returning no checklists from current sampling
+  event files, which use the obsr observer ID prefix (PR #100)
+- remove auk_clean(), which has been deprecated since 0.3.0
 
 # auk 0.10.0
 

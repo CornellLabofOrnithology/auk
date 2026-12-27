@@ -9,8 +9,6 @@
 
 ## Process Text Files
 
-- [`auk_clean()`](https://cornelllabofornithology.github.io/auk/reference/auk_clean.md)
-  : Clean an eBird data file (Deprecated)
 - [`auk_select()`](https://cornelllabofornithology.github.io/auk/reference/auk_select.md)
   : Select a subset of columns
 - [`auk_split()`](https://cornelllabofornithology.github.io/auk/reference/auk_split.md)

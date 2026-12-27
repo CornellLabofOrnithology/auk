@@ -75,7 +75,7 @@ system.file("extdata/ebd-sample.txt", package = "auk") |>
   auk_ebd() |>
   auk_distance(distance = c(0, 10))
 #> Input 
-#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/ebd-sample.txt 
+#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmpe8RxVe/temp_libpath1068022f998fd/auk/extdata/ebd-sample.txt 
 #> 
 #> Output 
 #>   Filters not executed
@@ -103,7 +103,7 @@ system.file("extdata/ebd-sample.txt", package = "auk") |>
 ebd <- auk_ebd(system.file("extdata/ebd-sample.txt", package = "auk"))
 auk_distance(ebd, distance = c(0, 10))
 #> Input 
-#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/ebd-sample.txt 
+#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmpe8RxVe/temp_libpath1068022f998fd/auk/extdata/ebd-sample.txt 
 #> 
 #> Output 
 #>   Filters not executed

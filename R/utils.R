@@ -89,3 +89,27 @@ ebd_file <- function(x, exists = TRUE) {
     stop(paste("File not found:\n", x))
   }
 }
+
+
+run_awk <- function(awk_path, script, input, output = "") {
+  # run from a file so large scripts aren't limited by the command line
+  path <- tempfile(fileext = ".awk")
+  on.exit(unlink(path), add = TRUE)
+  writeLines(script, path)
+  path <- normalizePath(path, winslash = "/")
+
+  exit_code <- system2(
+    awk_path,
+    args = c("-f", shQuote(path), shQuote(input)),
+    stdout = output,
+    stderr = FALSE
+  )
+  return(invisible(exit_code))
+}
+
+
+awk_array <- function(name, values) {
+  # one key per line since mawk limits the length of string constants
+  keys <- encodeString(values, quote = '"')
+  return(paste0(name, "[", keys, "] = 1", collapse = "\n  "))
+}

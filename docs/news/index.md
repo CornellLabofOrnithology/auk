@@ -7,6 +7,14 @@
   default (`drop_domestic = FALSE`) now restores the pre-0.10.0 behavior
   of rolling them up into their parent species, and
   `drop_domestic = TRUE` removes them
+- fix auk_filter() and auk_split() failing with large species lists,
+  e.g. with mawk or on Linux (issue
+  [\#33](https://github.com/CornellLabofOrnithology/auk/issues/33), PR
+  [\#100](https://github.com/CornellLabofOrnithology/auk/issues/100))
+- fix auk_observer() filters returning no checklists from current
+  sampling event files, which use the obsr observer ID prefix (PR
+  [\#100](https://github.com/CornellLabofOrnithology/auk/issues/100))
+- remove auk_clean(), which has been deprecated since 0.3.0
 
 ## auk 0.10.0
 
@@ -264,8 +272,7 @@ CRAN release: 2018-10-04
   now checks for complete checklists and gives option to not rollup
 - [`auk_rollup()`](https://cornelllabofornithology.github.io/auk/reference/auk_rollup.md)
   now gives the option of keeping higher taxa via `drop_higher` argument
-- [`auk_clean()`](https://cornelllabofornithology.github.io/auk/reference/auk_clean.md)
-  deprecated
+- `auk_clean()` deprecated
 - Fixed package load error when `EBD_PATH` is invalid
 - Fixed bug when reading files with a blank column using `readr`
 
@@ -318,9 +325,7 @@ CRAN release: 2018-03-20
 - Now using AWK arrays to speed up country and species filtering; ~20%
   speed up when filtering on many species/countries
 - Allow selection of a subset of columns when filtering
-- Remove free text columns in
-  [`auk_clean()`](https://cornelllabofornithology.github.io/auk/reference/auk_clean.md)
-  to decrease file size
+- Remove free text columns in `auk_clean()` to decrease file size
 - Updated to work with Feb 2018 version of EBD
 - Fixed broken dependency on `countrycode` package
 

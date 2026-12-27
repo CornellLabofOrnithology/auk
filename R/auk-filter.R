@@ -254,12 +254,23 @@ auk_filter.auk_ebd <- function(
   # run awk
   # ebd sampling
   if (filter_sampling) {
-    run_awk_filter(awk_path, awk_script_sampling, x$file_sampling, file_sampling)
+    exit_code <- run_awk(
+      awk_path,
+      awk_script_sampling,
+      input = x$file_sampling,
+      output = file_sampling
+    )
+    if (exit_code != 0) {
+      stop("Error running AWK command.")
+    }
     x$output_sampling <- normalizePath(file_sampling, winslash = "/")
   }
 
   # ebd
-  run_awk_filter(awk_path, awk_script, x$file, file)
+  exit_code <- run_awk(awk_path, awk_script, input = x$file, output = file)
+  if (exit_code != 0) {
+    stop("Error running AWK command.")
+  }
   x$output <- normalizePath(file, winslash = "/")
   return(x)
 }
@@ -362,43 +373,29 @@ auk_filter.auk_sampling <- function(
   }
 
   # run awk
-  run_awk_filter(awk_path, awk_script, x$file, file)
+  exit_code <- run_awk(awk_path, awk_script, input = x$file, output = file)
+  if (exit_code != 0) {
+    stop("Error running AWK command.")
+  }
   x$output <- normalizePath(file, winslash = "/")
   return(x)
 }
 
+
+# internal ----
+
 sampling_filters <- function(filters) {
-  # These fields only appear in the observation file.
+  # these fields only appear in the observation file
   filters$species <- character()
   filters$breeding <- FALSE
   filters$exotic <- character()
-  # Sampling files can use either obsr or obs for the same observer.
+
+  # older sampling files use obs rather than obsr for observer ids
   ids <- filters$observer
   filters$observer <- c(ids, sub("^obsr", "obs", ids))
-  filters
+  return(filters)
 }
 
-# Keep large filter programs out of the command line.
-run_awk_filter <- function(awk_path, script, input, output) {
-  path <- tempfile(fileext = ".awk")
-  on.exit(unlink(path))
-  writeLines(script, path)
-  exit_code <- system2(
-    awk_path,
-    args = c("-f", shQuote(path), shQuote(input)),
-    stdout = output,
-    stderr = FALSE
-  )
-  if (exit_code != 0) {
-    stop("Error running AWK command.")
-  }
-}
-
-# A single string containing the whole list can exceed mawk's string limit.
-awk_array <- function(name, values) {
-  keys <- encodeString(values, quote = '"')
-  paste0(name, "[", keys, "] = 1", collapse = "\n  ")
-}
 
 awk_translate <- function(filters, col_idx, sep, select) {
   if (missing(select)) {
@@ -674,7 +671,7 @@ awk_translate <- function(filters, col_idx, sep, select) {
   }
 
   # generate awk script
-  str_interp(awk_filter, filter_strings)
+  return(str_interp(awk_filter, filter_strings))
 }
 
 # awk script template

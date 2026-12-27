@@ -271,7 +271,7 @@ ebd <- system.file("extdata/ebd-sample.txt", package = "auk") |>
   auk_ebd()
 ebd
 #> Input 
-#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/ebd-sample.txt 
+#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmpe8RxVe/temp_libpath1068022f998fd/auk/extdata/ebd-sample.txt 
 #> 
 #> Output 
 #>   Filters not executed
@@ -374,7 +374,7 @@ ebd_filters <- ebd |>
   auk_complete()
 ebd_filters
 #> Input 
-#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/ebd-sample.txt 
+#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmpe8RxVe/temp_libpath1068022f998fd/auk/extdata/ebd-sample.txt 
 #> 
 #> Output 
 #>   Filters not executed
@@ -542,10 +542,9 @@ awk_file[!grepl("^[[:space:]]*$", awk_file)] |>
   cat()
 #> BEGIN {
 #>   FS = OFS = "   "
-#>     split("Cyanocitta cristata   Perisoreus canadensis", speciesValues, "    ")
-#>     for (i in speciesValues) species[speciesValues[i]] = 1
-#>     split("CA", countryValues, " ")
-#>     for (i in countryValues) countries[countryValues[i]] = 1
+#>   species["Cyanocitta cristata"] = 1
+#>   species["Perisoreus canadensis"] = 1
+#>   countries["CA"] = 1
 #> }
 #> {
 #>   keep = 1
@@ -710,8 +709,8 @@ filters <- auk_ebd(f_ebd, file_sampling = f_smp) |>
   auk_complete()
 filters
 #> Input 
-#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/zerofill-ex_ebd.txt 
-#>   Sampling events: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/zerofill-ex_sampling.txt 
+#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmpe8RxVe/temp_libpath1068022f998fd/auk/extdata/zerofill-ex_ebd.txt 
+#>   Sampling events: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmpe8RxVe/temp_libpath1068022f998fd/auk/extdata/zerofill-ex_sampling.txt 
 #> 
 #> Output 
 #>   Filters not executed
@@ -743,13 +742,13 @@ sampling event data.
 
 ``` r
 
-## ebd_sed_filtered <- auk_filter(filters, 
-##                                file = "ebd-filtered.txt",
-##                                file_sampling = "sampling-filtered.txt")
+ebd_sed_filtered <- auk_filter(filters, 
+                               file = "ebd-filtered.txt",
+                               file_sampling = "sampling-filtered.txt")
 ebd_sed_filtered
 #> Input 
-#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/zerofill-ex_ebd.txt 
-#>   Sampling events: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpCoKWl1/temp_libpath127286811e19d/auk/extdata/zerofill-ex_sampling.txt 
+#>   EBD: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmpe8RxVe/temp_libpath1068022f998fd/auk/extdata/zerofill-ex_ebd.txt 
+#>   Sampling events: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmpe8RxVe/temp_libpath1068022f998fd/auk/extdata/zerofill-ex_sampling.txt 
 #> 
 #> Output 
 #>   EBD: ebd-filtered.txt 
@@ -783,7 +782,7 @@ presence-absence dataset using
 
 ``` r
 
-## ebd_zf <- auk_zerofill(ebd_sed_filtered)
+ebd_zf <- auk_zerofill(ebd_sed_filtered)
 ebd_zf
 #> Zero-filled EBD: 145 unique checklists, for 1 species.
 ```
@@ -864,7 +863,7 @@ with `collapse = TRUE`.
 
 ``` r
 
-## ebd_zf_df <- auk_zerofill(ebd_filtered, collapse = TRUE)
+ebd_zf_df <- auk_zerofill(ebd_filtered, collapse = TRUE)
 ebd_zf_df <- collapse_zerofill(ebd_zf)
 class(ebd_zf_df)
 #> [1] "tbl_df"     "tbl"        "data.frame"

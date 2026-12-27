@@ -46,7 +46,6 @@ str(read_ebd(selected))
 }
 \seealso{
 Other text:
-\code{\link[=auk_clean]{auk_clean()}},
 \code{\link[=auk_split]{auk_split()}}
 }
 \concept{text}

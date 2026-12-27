@@ -73,7 +73,6 @@ taxonomy.
 ## See also
 
 Other text:
-[`auk_clean()`](https://cornelllabofornithology.github.io/auk/reference/auk_clean.md),
 [`auk_select()`](https://cornelllabofornithology.github.io/auk/reference/auk_select.md)
 
 ## Examples

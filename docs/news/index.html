@@ -40,6 +40,9 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10.1" id="auk-0101">auk 0.10.1<a class="anchor" aria-label="anchor" href="#auk-0101"></a></h2>
 <ul><li>auk_rollup() gains a <code>drop_domestic</code> argument. Version 0.10.0 started always dropping “domestic”/feral taxa (e.g. feral pigeons); the default (<code>drop_domestic = FALSE</code>) now restores the pre-0.10.0 behavior of rolling them up into their parent species, and <code>drop_domestic = TRUE</code> removes them</li>
+<li>fix auk_filter() and auk_split() failing with large species lists, e.g. with mawk or on Linux (issue <a href="https://github.com/CornellLabofOrnithology/auk/issues/33" class="external-link">#33</a>, PR <a href="https://github.com/CornellLabofOrnithology/auk/issues/100" class="external-link">#100</a>)</li>
+<li>fix auk_observer() filters returning no checklists from current sampling event files, which use the obsr observer ID prefix (PR <a href="https://github.com/CornellLabofOrnithology/auk/issues/100" class="external-link">#100</a>)</li>
+<li>remove auk_clean(), which has been deprecated since 0.3.0</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10.0" id="auk-0100">auk 0.10.0<a class="anchor" aria-label="anchor" href="#auk-0100"></a></h2><p class="text-muted">CRAN release: 2026-11-19</p>
@@ -192,7 +195,7 @@
 <li>
 <code><a href="../reference/auk_rollup.html">auk_rollup()</a></code> now gives the option of keeping higher taxa via <code>drop_higher</code> argument</li>
 <li>
-<code><a href="../reference/auk_clean.html">auk_clean()</a></code> deprecated</li>
+<code>auk_clean()</code> deprecated</li>
 <li>Fixed package load error when <code>EBD_PATH</code> is invalid</li>
 <li>Fixed bug when reading files with a blank column using <code>readr</code>
 </li>
@@ -225,7 +228,7 @@
 <li>New function, <code><a href="../reference/auk_state.html">auk_state()</a></code> for filtering by state</li>
 <li>Now using AWK arrays to speed up country and species filtering; ~20% speed up when filtering on many species/countries</li>
 <li>Allow selection of a subset of columns when filtering</li>
-<li>Remove free text columns in <code><a href="../reference/auk_clean.html">auk_clean()</a></code> to decrease file size</li>
+<li>Remove free text columns in <code>auk_clean()</code> to decrease file size</li>
 <li>Updated to work with Feb 2018 version of EBD</li>
 <li>Fixed broken dependency on <code>countrycode</code> package</li>
 </ul></div>
@@ -256,7 +259,7 @@
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>
