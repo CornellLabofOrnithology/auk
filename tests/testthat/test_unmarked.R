@@ -57,6 +57,23 @@ test_that("filter_repeat_visits works", {
   expect_equal(min(n_years), 1)
 })
 
+test_that("filter_repeat_visits closure periods are n_days long", {
+  visits <- data.frame(
+    locality_id = "L1",
+    observer_id = "obsr1",
+    observation_date = as.Date("2023-06-01") + 0:59
+  )
+  for (annual_closure in c(TRUE, FALSE)) {
+    occ <- filter_repeat_visits(
+      visits,
+      max_obs = 100,
+      annual_closure = annual_closure,
+      n_days = 30
+    )
+    expect_equal(as.integer(table(occ$closure_id)), c(30L, 30L))
+  }
+})
+
 test_that("format_unmarked works", {
   skip_if_not_installed("unmarked")
   f_ebd <- system.file("extdata/zerofill-ex_ebd.txt", package = "auk")

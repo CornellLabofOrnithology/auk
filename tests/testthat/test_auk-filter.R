@@ -33,7 +33,9 @@ test_that("auk_filter filter an ebd", {
   expect_true(all(ebd$country_code %in% filters$filters$country))
   expect_true(all(ebd$all_species_reported))
   expect_true(all(ebd$time_observations_started >= filters$filters$time[1]))
-  expect_true(all(ebd$time_observations_started <= filters$filters$time[2]))
+  expect_true(all(
+    substr(ebd$time_observations_started, 1, 5) <= filters$filters$time[2]
+  ))
   expect_true(all(ebd$longitude >= filters$filters$bbox[1]))
   expect_true(all(ebd$longitude <= filters$filters$bbox[3]))
   expect_true(all(ebd$latitude >= filters$filters$bbox[2]))
@@ -176,9 +178,11 @@ test_that("auk_filter filter an auk_sampling object", {
 
   expect_is(s_df, "data.frame")
   expect_lt(nrow(s_df), nrow(read_sampling(f)))
-  expect_equal(nrow(s_df), 16)
+  expect_equal(nrow(s_df), 22)
   expect_true(all(s_df$time_observations_started >= filters$filters$time[1]))
-  expect_true(all(s_df$time_observations_started <= filters$filters$time[2]))
+  expect_true(all(
+    substr(s_df$time_observations_started, 1, 5) <= filters$filters$time[2]
+  ))
   expect_true(all(s_df$duration_minutes >= filters$filters$duration[1]))
   expect_true(all(s_df$duration_minutes <= filters$filters$duration[2]))
 })
@@ -245,4 +249,41 @@ test_that("auk_filter() matches both observer prefixes in sampling files", {
   expected <- c(lines[1], unname(rows[1:2]))
   expect_equal(readLines(out), expected)
   expect_equal(readLines(paired), expected)
+})
+
+test_that("auk_time and auk_last_edited include the end of the range", {
+  f <- system.file("extdata/ebd-sample.txt", package = "auk")
+  f_smpl <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk")
+  ebd <- read_ebd(f, unique = FALSE, rollup = FALSE)
+  sed <- read_sampling(f_smpl, unique = FALSE)
+  tmp <- tempfile()
+
+  # start times are in HH:MM:SS format
+  in_range <- function(x) {
+    hhmm <- substr(x$time_observations_started, 1, 5)
+    sum(hhmm >= "06:00" & hhmm <= "09:00", na.rm = TRUE)
+  }
+  ebd_time <- auk_ebd(f) |>
+    auk_time(start_time = c("06:00", "09:00")) |>
+    auk_filter(file = tmp, overwrite = TRUE) |>
+    read_ebd(unique = FALSE, rollup = FALSE)
+  expect_true("09:00:00" %in% ebd_time$time_observations_started)
+  expect_equal(nrow(ebd_time), in_range(ebd))
+  sed_time <- auk_sampling(f_smpl) |>
+    auk_time(start_time = c("06:00", "09:00")) |>
+    auk_filter(file = tmp, overwrite = TRUE) |>
+    read_sampling(unique = FALSE)
+  expect_equal(nrow(sed_time), in_range(sed))
+
+  # last edited dates include a time
+  day <- max(substr(ebd$last_edited_date, 1, 10))
+  ebd_edited <- auk_ebd(f) |>
+    auk_last_edited(date = c(day, day)) |>
+    auk_filter(file = tmp, overwrite = TRUE) |>
+    read_ebd(unique = FALSE, rollup = FALSE)
+  expect_equal(
+    nrow(ebd_edited),
+    sum(substr(ebd$last_edited_date, 1, 10) == day)
+  )
+  unlink(tmp)
 })

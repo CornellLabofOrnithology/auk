@@ -114,6 +114,20 @@ test_that("auk_unique detects effort disagreement", {
   expect_false(disagreement_by_id(x_unique_restricted, "G2"))
 })
 
+test_that("auk_unique detects protocol disagreement in new and old files", {
+  for (protocol_col in c("protocol_name", "protocol_type")) {
+    x <- data.frame(
+      group_identifier = c("G1", "G1"),
+      sampling_event_identifier = c("S1", "S2"),
+      scientific_name = c("sp1", "sp1"),
+      observer_id = c("obsr1", "obsr2"),
+      stringsAsFactors = FALSE
+    )
+    x[[protocol_col]] <- c("Stationary", "Traveling")
+    expect_true(auk_unique(x)$effort_disagreement)
+  }
+})
+
 test_that("auk_unique throws error for invalid input", {
   ebd <- system.file("extdata/zerofill-ex_ebd.txt", package = "auk") |>
     read_ebd(unique = FALSE)

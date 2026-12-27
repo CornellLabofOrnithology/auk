@@ -88,6 +88,7 @@ auk_unique <- function(
   effort_cols = c(
     "duration_minutes",
     "effort_distance_km",
+    "protocol_name",
     "protocol_type",
     "all_species_reported"
   )
