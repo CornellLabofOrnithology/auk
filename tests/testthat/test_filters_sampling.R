@@ -1,5 +1,3 @@
-context("sampling event filter definition")
-
 test_that("auk_country", {
   country <- c("CA", "United States", "mexico")
   sed <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk") |>
@@ -125,7 +123,7 @@ test_that("auk_year", {
   # character input
   y <- c(2010, 2012)
   sed <- auk_year(sed, y)
-  expect_equivalent(sed$filters$year, y)
+  expect_equal(sed$filters$year, y, ignore_attr = TRUE)
 
   # invalid year format
   expect_error(auk_year(sed, 1000))
@@ -141,21 +139,21 @@ test_that("auk_date", {
   # character input
   d <- c("2015-01-01", "2015-12-31")
   sed <- auk_date(sed, d)
-  expect_equivalent(sed$filters$date, d)
+  expect_equal(sed$filters$date, d, ignore_attr = TRUE)
   expect_true(!attr(sed$filters$date, "wildcard"))
   # date input
   sed <- auk_date(sed, as.Date(d))
-  expect_equivalent(sed$filters$date, d)
+  expect_equal(sed$filters$date, d, ignore_attr = TRUE)
 
   # single day is ok
   d <- c("2015-01-01", "2015-01-01")
   sed <- auk_date(sed, d)
-  expect_equivalent(sed$filters$date, d)
+  expect_equal(sed$filters$date, d, ignore_attr = TRUE)
 
   # overwrite
   d <- c("2010-01-01", "2010-12-31")
   sed <- auk_date(sed, d)
-  expect_equivalent(sed$filters$date, d)
+  expect_equal(sed$filters$date, d, ignore_attr = TRUE)
 
   # invalid date format
   expect_error(auk_date(sed, c("01-01-2015", "2015-12-31")))

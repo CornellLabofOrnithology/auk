@@ -1,5 +1,3 @@
-context("auk_ebd_version")
-
 test_that("auk_ebd_version works", {
   file <- "ebd_relAug-2018.txt"
   ver <- auk_ebd_version(file, check_exists = FALSE)

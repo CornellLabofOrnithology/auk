@@ -1,13 +1,11 @@
-context("auk_zerofill")
-
 test_that("auk_zerofill zerofill works normally", {
   f_ebd <- system.file("extdata/zerofill-ex_ebd.txt", package = "auk")
   f_smpl <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk")
   zf <- auk_zerofill(x = f_ebd, sampling_events = f_smpl)
 
-  expect_is(zf, "auk_zerofill")
-  expect_is(zf$observations, "data.frame")
-  expect_is(zf$sampling_events, "data.frame")
+  expect_s3_class(zf, "auk_zerofill")
+  expect_s3_class(zf$observations, "data.frame")
+  expect_s3_class(zf$sampling_events, "data.frame")
 
   expect_named(
     zf$observations,
@@ -63,7 +61,7 @@ test_that("auk_zerofill return a data frame", {
   f_smpl <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk")
   zf <- auk_zerofill(x = f_ebd, sampling_events = f_smpl, collapse = TRUE)
 
-  expect_is(zf, "data.frame")
+  expect_s3_class(zf, "data.frame")
   expect_equal(
     anyDuplicated(zf[, c("checklist_id", "scientific_name")]),
     0
@@ -75,7 +73,7 @@ test_that("collapse_zerofill converts an auk_zerofill object to df", {
   f_smpl <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk")
   zf <- auk_zerofill(x = f_ebd, sampling_events = f_smpl)
 
-  expect_is(collapse_zerofill(zf), "data.frame")
+  expect_s3_class(collapse_zerofill(zf), "data.frame")
 })
 
 test_that("auk_zerofill prints method", {

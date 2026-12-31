@@ -1,6 +1,3 @@
-context("ebird_species")
-
-
 test_that("ebird_species mixing both scientific and common names", {
   expect_equal(
     ebird_species(c("Blackburnian Warbler", "Poecile atricapillus")),

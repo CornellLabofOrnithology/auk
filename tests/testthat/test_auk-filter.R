@@ -1,5 +1,3 @@
-context("auk_filter")
-
 skip_on_cran()
 skip_on_os("windows")
 
@@ -15,18 +13,17 @@ test_that("auk_filter filter an ebd", {
     auk_duration(duration = c(0, 120)) |>
     auk_complete()
   # run filters
-  tmp <- tempfile()
+  tmp <- withr::local_tempfile()
   ebd <- auk_filter(filters, file = tmp, overwrite = TRUE)
 
-  expect_is(ebd, "auk_ebd")
+  expect_s3_class(ebd, "auk_ebd")
   expect_equal(ebd$output, normalizePath(tmp, winslash = "/"))
   expect_null(ebd$output_sampling)
 
   # read in results
   ebd <- read_ebd(ebd)
-  unlink(tmp)
 
-  expect_is(ebd, "data.frame")
+  expect_s3_class(ebd, "data.frame")
   expect_lt(nrow(ebd), nrow(read_ebd(f)))
   expect_gt(nrow(ebd), 1)
   expect_true(all(ebd$scientific_name %in% filters$filters$species))
@@ -42,18 +39,18 @@ test_that("auk_filter filter an ebd", {
   expect_true(all(ebd$latitude <= filters$filters$bbox[4]))
 
   # filter again
-  tmp <- tempfile()
+  tmp <- withr::local_tempfile()
   ebd <- auk_ebd(f) |>
     auk_protocol("Traveling") |>
     auk_state("CA-ON") |>
     auk_filter(file = tmp, overwrite = TRUE) |>
     read_ebd()
-  unlink(tmp)
 
   expect_true(all(ebd$protocol_name == "Traveling"))
   expect_true(all(ebd$state_code == "CA-ON"))
 
   # again
+  tmp <- withr::local_tempfile()
   ebd <- system.file("extdata/zerofill-ex_ebd.txt", package = "auk") |>
     auk_ebd() |>
     auk_breeding() |>
@@ -72,22 +69,20 @@ test_that("auk_filter filter sampling and ebd files", {
     auk_duration(duration = c(0, 60)) |>
     auk_complete()
   # run filters
-  tmp <- tempfile()
-  tmp_smp <- tempfile()
+  tmp <- withr::local_tempfile()
+  tmp_smp <- withr::local_tempfile()
   ebd <- auk_filter(filters, file = tmp, file_sampling = tmp_smp)
 
-  expect_is(ebd, "auk_ebd")
+  expect_s3_class(ebd, "auk_ebd")
   expect_equal(ebd$output, normalizePath(tmp, winslash = "/"))
   expect_equal(ebd$output_sampling, normalizePath(tmp_smp, winslash = "/"))
 
   # read in results
   ebd_df <- read_ebd(ebd)
   smp_df <- read_sampling(ebd)
-  unlink(tmp)
-  unlink(tmp_smp)
 
-  expect_is(ebd_df, "data.frame")
-  expect_is(smp_df, "data.frame")
+  expect_s3_class(ebd_df, "data.frame")
+  expect_s3_class(smp_df, "data.frame")
   expect_lt(nrow(ebd_df), nrow(read_ebd(f)))
   expect_true(all(smp_df$all_species_reported))
   expect_true(all(smp_df$duration_minutes >= filters$filters$duration[1]))
@@ -98,15 +93,13 @@ test_that("auk_filter turn off filtering of sampling event data", {
   # set up filters
   f <- system.file("extdata/zerofill-ex_ebd.txt", package = "auk")
   f_smp <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk")
-  f_tmp <- tempfile()
+  f_tmp <- withr::local_tempfile()
   ebd <- auk_ebd(f, f_smp) |>
     auk_species(species = "Collared Kingfisher") |>
     auk_filter(file = f_tmp, filter_sampling = FALSE)
 
   expect_equal(ebd$output, normalizePath(f_tmp, winslash = "/"))
   expect_null(ebd$output_sampling)
-
-  unlink(f_tmp)
 })
 
 test_that("auk_filter won't overwrite files", {
@@ -116,13 +109,11 @@ test_that("auk_filter won't overwrite files", {
     auk_species(species = c("Canada Jay", "Blue Jay"))
 
   # run first time
-  tmp <- tempfile()
+  tmp <- withr::local_tempfile()
   out <- auk_filter(filters, file = tmp)
 
   expect_error(auk_filter(filters, file = tmp))
-  expect_is(auk_filter(filters, file = tmp, overwrite = TRUE), "auk_ebd")
-
-  unlink(tmp)
+  expect_s3_class(auk_filter(filters, file = tmp, overwrite = TRUE), "auk_ebd")
 })
 
 test_that("auk_filter can save awk file on any system", {
@@ -132,14 +123,12 @@ test_that("auk_filter can save awk file on any system", {
     auk_species(species = c("Canada Jay", "Blue Jay"))
 
   # run first time
-  tmp <- tempfile()
+  tmp <- withr::local_tempfile()
   out <- auk_filter(filters, awk_file = tmp, execute = FALSE)
 
   expect_true(file.exists(out))
   expect_error(auk_filter(filters, execute = FALSE))
   expect_error(auk_filter(filters, awk_file = tmp))
-
-  unlink(tmp)
 })
 
 test_that("auk_project generates an exact-match awk condition", {
@@ -148,14 +137,12 @@ test_that("auk_project generates an exact-match awk condition", {
   f <- system.file("extdata/ebd-sample.txt", package = "auk")
   filters <- auk_ebd(f) |> auk_project("EBIRD_MEX")
 
-  tmp <- tempfile()
+  tmp <- withr::local_tempfile()
   awk_file <- auk_filter(filters, awk_file = tmp, execute = FALSE)
   awk_script <- readLines(awk_file)
 
   expect_true(any(grepl('== "EBIRD_MEX"', awk_script, fixed = TRUE)))
   expect_false(any(grepl('~ "EBIRD_MEX"', awk_script, fixed = TRUE)))
-
-  unlink(tmp)
 })
 
 test_that("auk_filter filter an auk_sampling object", {
@@ -166,17 +153,16 @@ test_that("auk_filter filter an auk_sampling object", {
     auk_duration(duration = c(0, 60)) |>
     auk_complete()
   # run filters
-  tmp <- tempfile()
+  tmp <- withr::local_tempfile()
   sampling <- auk_filter(filters, file = tmp)
 
-  expect_is(sampling, "auk_sampling")
+  expect_s3_class(sampling, "auk_sampling")
   expect_equal(sampling$output, normalizePath(tmp, winslash = "/"))
 
   # read in results
   s_df <- read_sampling(sampling)
-  unlink(tmp)
 
-  expect_is(s_df, "data.frame")
+  expect_s3_class(s_df, "data.frame")
   expect_lt(nrow(s_df), nrow(read_sampling(f)))
   expect_equal(nrow(s_df), 22)
   expect_true(all(s_df$time_observations_started >= filters$filters$time[1]))
@@ -190,14 +176,13 @@ test_that("auk_filter filter an auk_sampling object", {
 test_that("auk_filter works with wildcard dates", {
   # set up filters
   f <- system.file("extdata/ebd-sample.txt", package = "auk")
-  tmp <- tempfile()
+  tmp <- withr::local_tempfile()
   filters <- auk_ebd(f) |>
     auk_date(date = c("*-05-01", "*-06-30"))
   ebd <- auk_filter(filters, file = tmp) |>
     read_ebd()
-  unlink(tmp)
 
-  expect_is(ebd, "data.frame")
+  expect_s3_class(ebd, "data.frame")
   expect_lt(nrow(ebd), nrow(read_ebd(f)))
   expect_gt(nrow(ebd), 0)
   month_day <- as.Date(ebd$observation_date) |>
@@ -256,7 +241,7 @@ test_that("auk_time and auk_last_edited include the end of the range", {
   f_smpl <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk")
   ebd <- read_ebd(f, unique = FALSE, rollup = FALSE)
   sed <- read_sampling(f_smpl, unique = FALSE)
-  tmp <- tempfile()
+  tmp <- withr::local_tempfile()
 
   # start times are in HH:MM:SS format
   in_range <- function(x) {
@@ -285,5 +270,4 @@ test_that("auk_time and auk_last_edited include the end of the range", {
     nrow(ebd_edited),
     sum(substr(ebd$last_edited_date, 1, 10) == day)
   )
-  unlink(tmp)
 })

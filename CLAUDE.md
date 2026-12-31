@@ -170,9 +170,15 @@ doesn't match.
 
 - Tests live in `tests/testthat/`, named `test_{name}.R` (not
   `test-{name}.R`, which is the testthat/usethis default elsewhere).
-- `tests/testthat/setup.R` creates a shared `temp_dir` under `tempdir()`
-  and preserves/restores `R_ENVIRON_USER` and `EBD_PATH` env vars around
-  the whole run.
+- Tests use the testthat 3rd edition (`Config/testthat/edition: 3` in
+  `DESCRIPTION`), so deprecated 2nd-edition functions like `context()`,
+  `expect_is()`, and `expect_equivalent()` raise warnings; use
+  `expect_s3_class()`/`expect_s4_class()`/`expect_type()` and
+  `expect_equal(..., ignore_attr = TRUE)` instead.
+- There is no `setup.R`: each test cleans up after itself with
+  `withr::local_tempfile()` / `withr::local_tempdir()` for output files
+  and `withr::local_envvar()` for env vars (e.g. `R_ENVIRON_USER`,
+  `EBD_PATH` in `test_set-env.R`).
 - Most filter/IO tests use the bundled sample data in `inst/extdata/`
   (`ebd-sample.txt`, `zerofill-ex_ebd.txt`, `zerofill-ex_sampling.txt`,
   `ebd-rollup-ex.txt`, `barchart-sample.txt`) rather than real/full EBD

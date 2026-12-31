@@ -1,6 +1,3 @@
-library(dplyr)
-context("unmarked utilities")
-
 test_that("filter_repeat_visits works", {
   f_ebd <- system.file("extdata/zerofill-ex_ebd.txt", package = "auk")
   f_smpl <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk")
@@ -16,22 +13,22 @@ test_that("filter_repeat_visits works", {
 
   # no annual_closure, number of days given
   occ <- filter_repeat_visits(ebd_zf, annual_closure = FALSE, n_days = 30)
-  expect_is(occ, "data.frame")
+  expect_s3_class(occ, "data.frame")
   expect_true(all(c("site", "closure_id", "n_observations") %in% names(occ)))
   expect_gte(min(occ$n_observations), 2)
   expect_lte(max(occ$n_observations), 10)
   # check closure period
   days_bt_first_last_obs <- occ |>
-    group_by(site) |>
-    mutate(drange = as.integer(diff(range(observation_date)))) |>
-    pull(drange) |>
+    dplyr::group_by(site) |>
+    dplyr::mutate(drange = as.integer(diff(range(observation_date)))) |>
+    dplyr::pull(drange) |>
     max()
   expect_lte(days_bt_first_last_obs, 30)
   occ_10 <- filter_repeat_visits(ebd_zf, annual_closure = FALSE, n_days = 10)
   days_bt_first_last_obs <- occ_10 |>
-    group_by(site) |>
-    mutate(drange = as.integer(diff(range(observation_date)))) |>
-    pull(drange) |>
+    dplyr::group_by(site) |>
+    dplyr::mutate(drange = as.integer(diff(range(observation_date)))) |>
+    dplyr::pull(drange) |>
     max()
   expect_lte(days_bt_first_last_obs, 10)
 
@@ -44,15 +41,17 @@ test_that("filter_repeat_visits works", {
     max_obs = 8
   )
   closure_obs <- occ |>
-    count(locality_id, year = format(observation_date, "%Y")) |>
-    pull(n)
+    dplyr::count(locality_id, year = format(observation_date, "%Y")) |>
+    dplyr::pull(n)
   expect_lte(max(closure_obs), 8)
   expect_gte(min(closure_obs), 4)
 
   n_years <- occ |>
-    group_by(closure_id) |>
-    summarise(n_years = n_distinct(format(observation_date, "%Y"))) |>
-    pull(n_years)
+    dplyr::group_by(closure_id) |>
+    dplyr::summarise(
+      n_years = dplyr::n_distinct(format(observation_date, "%Y"))
+    ) |>
+    dplyr::pull(n_years)
   expect_equal(max(n_years), 1)
   expect_equal(min(n_years), 1)
 })
@@ -93,10 +92,10 @@ test_that("format_unmarked works", {
   )
   occ_um <- unmarked::formatWide(occ_wide, type = "unmarkedFrameOccu")
 
-  expect_is(occ_wide, "data.frame")
-  expect_is(occ_um, "unmarkedFrameOccu")
+  expect_s3_class(occ_wide, "data.frame")
+  expect_s4_class(occ_um, "unmarkedFrameOccu")
   expect_named(occ_um@siteCovs, c("latitude", "longitude"))
   expect_named(occ_um@obsCovs, c("effort_distance_km", "duration_minutes"))
-  expect_equal(nrow(occ_um@y), n_distinct(occ$site))
+  expect_equal(nrow(occ_um@y), dplyr::n_distinct(occ$site))
   expect_equal(nrow(occ_um@y), nrow(occ_wide))
 })

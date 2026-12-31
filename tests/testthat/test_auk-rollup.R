@@ -1,5 +1,3 @@
-context("auk_rollup")
-
 test_that("auk_rollup rolls up to species level", {
   ebd <- system.file("extdata/ebd-rollup-ex.txt", package = "auk") |>
     read_ebd(rollup = FALSE)

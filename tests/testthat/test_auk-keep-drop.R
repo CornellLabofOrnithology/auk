@@ -1,5 +1,3 @@
-context("auk_keep_drop")
-
 skip_on_cran()
 skip_on_os("windows")
 
@@ -7,7 +5,7 @@ test_that("auk_filter correctly keeps all columns by default", {
   ebd <- system.file("extdata/ebd-sample.txt", package = "auk") |>
     auk_ebd() |>
     auk_species(species = c("Canada Jay", "Blue Jay")) |>
-    auk_filter(file = tempfile()) |>
+    auk_filter(file = withr::local_tempfile()) |>
     read_ebd(unique = FALSE, rollup = FALSE)
   expect_equal(ncol(ebd), 52)
 })
@@ -23,7 +21,7 @@ test_that("auk_filter correctly keeps columns", {
   ebd <- system.file("extdata/ebd-sample.txt", package = "auk") |>
     auk_ebd() |>
     auk_species(species = c("Canada Jay", "Blue Jay")) |>
-    auk_filter(file = tempfile(), keep = to_keep) |>
+    auk_filter(file = withr::local_tempfile(), keep = to_keep) |>
     read_ebd(unique = FALSE, rollup = FALSE)
   expect_equal(ncol(ebd), 5)
   expect_equal(names(ebd) |> sort(), to_keep |> sort())
@@ -33,7 +31,7 @@ test_that("auk_filter correctly drops columns", {
   ebd <- system.file("extdata/ebd-sample.txt", package = "auk") |>
     auk_ebd() |>
     auk_species(species = c("Canada Jay", "Blue Jay")) |>
-    auk_filter(file = tempfile(), drop = "species comments") |>
+    auk_filter(file = withr::local_tempfile(), drop = "species comments") |>
     read_ebd(unique = FALSE, rollup = FALSE)
   expect_equal(ncol(ebd), 51)
   expect_true(!"species_comments" %in% names(ebd))
@@ -43,8 +41,12 @@ test_that("auk_filter won't drop key columns", {
   ebd <- system.file("extdata/ebd-sample.txt", package = "auk") |>
     auk_ebd() |>
     auk_species(species = c("Canada Jay", "Blue Jay"))
-  expect_error(auk_filter(ebd, file = tempfile(), drop = "scientific_name"))
-  expect_error(auk_filter(ebd, file = tempfile(), keep = "state"))
+  expect_error(auk_filter(
+    ebd,
+    file = withr::local_tempfile(),
+    drop = "scientific_name"
+  ))
+  expect_error(auk_filter(ebd, file = withr::local_tempfile(), keep = "state"))
 })
 
 test_that("auk_filter correctly keeps sampling event data columns", {
@@ -65,8 +67,8 @@ test_that("auk_filter correctly keeps sampling event data columns", {
     "scientific_name",
     "observation_count"
   )
-  tmp <- tempfile()
-  tmp_smp <- tempfile()
+  tmp <- withr::local_tempfile()
+  tmp_smp <- withr::local_tempfile()
   ebd <- auk_filter(
     filters,
     file = tmp,

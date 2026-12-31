@@ -1,7 +1,3 @@
-context("filter definition")
-
-skip_on_cran()
-
 test_that("auk_species", {
   species <- c("Canada Jay", "Pluvialis squatarola")
   ebd <- system.file("extdata/ebd-sample.txt", package = "auk") |>
@@ -36,8 +32,10 @@ test_that("auk_species", {
   expect_error(auk_species(ebd, "bluejay"))
   expect_error(auk_species(ebd, ""))
   expect_error(auk_species(ebd, NA))
+})
 
-  # taxonomy versions
+test_that("auk_species() handles taxonomy versions", {
+  skip_on_cran()
   skip_if_offline()
   ebd <- system.file("extdata/ebd-sample.txt", package = "auk") |>
     auk_ebd()
@@ -222,7 +220,7 @@ test_that("auk_year", {
   # character input
   y <- c(2010, 2012)
   ebd <- auk_year(ebd, y)
-  expect_equivalent(ebd$filters$year, y)
+  expect_equal(ebd$filters$year, y, ignore_attr = TRUE)
 
   # invalid year format
   expect_error(auk_year(ebd, 1000))
@@ -238,21 +236,21 @@ test_that("auk_date", {
   # character input
   d <- c("2015-01-01", "2015-12-31")
   ebd <- auk_date(ebd, d)
-  expect_equivalent(ebd$filters$date, d)
+  expect_equal(ebd$filters$date, d, ignore_attr = TRUE)
   expect_true(!attr(ebd$filters$date, "wildcard"))
   # date input
   ebd <- auk_date(ebd, as.Date(d))
-  expect_equivalent(ebd$filters$date, d)
+  expect_equal(ebd$filters$date, d, ignore_attr = TRUE)
 
   # single day is ok
   d <- c("2015-01-01", "2015-01-01")
   ebd <- auk_date(ebd, d)
-  expect_equivalent(ebd$filters$date, d)
+  expect_equal(ebd$filters$date, d, ignore_attr = TRUE)
 
   # overwrite
   d <- c("2010-01-01", "2010-12-31")
   ebd <- auk_date(ebd, d)
-  expect_equivalent(ebd$filters$date, d)
+  expect_equal(ebd$filters$date, d, ignore_attr = TRUE)
 
   # invalid date format
   expect_error(auk_date(ebd, c("01-01-2015", "2015-12-31")))
@@ -271,7 +269,7 @@ test_that("auk_date wildcards", {
 
   d <- c("*-05-01", "*-06-30")
   ebd <- auk_date(ebd, d)
-  expect_equivalent(ebd$filters$date, d)
+  expect_equal(ebd$filters$date, d, ignore_attr = TRUE)
   expect_true(!attr(ebd$filters$date, "wrap"))
   expect_true(attr(ebd$filters$date, "wildcard"))
 
@@ -281,7 +279,7 @@ test_that("auk_date wildcards", {
 
   # dates can wrap
   wrapped <- auk_date(ebd, c("*-12-31", "*-01-01"))
-  expect_is(wrapped, "auk_ebd")
+  expect_s3_class(wrapped, "auk_ebd")
   expect_true(attr(wrapped$filters$date, "wrap"))
   expect_true(attr(wrapped$filters$date, "wildcard"))
 })
