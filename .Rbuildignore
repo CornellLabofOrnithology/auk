@@ -21,5 +21,6 @@
 ^\.github$
 ^CRAN-SUBMISSION$
 ^CLAUDE\.md$
+^AGENTS\.md$
 ^air\.toml$
 ^jarl\.toml$
