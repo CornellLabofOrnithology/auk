@@ -42,6 +42,10 @@
 <ul><li>auk_rollup() gains a <code>drop_domestic</code> argument. Version 0.10.0 started always dropping “domestic”/feral taxa (e.g. feral pigeons); the default (<code>drop_domestic = FALSE</code>) now restores the pre-0.10.0 behavior of rolling them up into their parent species, and <code>drop_domestic = TRUE</code> removes them</li>
 <li>fix auk_filter() and auk_split() failing with large species lists, e.g. with mawk or on Linux (issue <a href="https://github.com/CornellLabofOrnithology/auk/issues/33" class="external-link">#33</a>, PR <a href="https://github.com/CornellLabofOrnithology/auk/issues/100" class="external-link">#100</a>)</li>
 <li>fix auk_observer() filters returning no checklists from current sampling event files, which use the obsr observer ID prefix (PR <a href="https://github.com/CornellLabofOrnithology/auk/issues/100" class="external-link">#100</a>)</li>
+<li>fix auk_time() excluding checklists started exactly at the end of the time range, e.g. 09:00 with <code>start_time = c("06:00", "09:00")</code> (PR <a href="https://github.com/CornellLabofOrnithology/auk/issues/101" class="external-link">#101</a>)</li>
+<li>fix auk_last_edited() excluding records edited on the last day of the date range (PR <a href="https://github.com/CornellLabofOrnithology/auk/issues/101" class="external-link">#101</a>)</li>
+<li>fix filter_repeat_visits() making the first closure period one day shorter than <code>n_days</code> (PR <a href="https://github.com/CornellLabofOrnithology/auk/issues/101" class="external-link">#101</a>)</li>
+<li>fix auk_unique() not checking protocol when flagging effort_disagreement in current EBD files, which name the column “PROTOCOL NAME” (PR <a href="https://github.com/CornellLabofOrnithology/auk/issues/101" class="external-link">#101</a>)</li>
 <li>remove auk_clean(), which has been deprecated since 0.3.0</li>
 </ul></div>
     <div class="section level2">

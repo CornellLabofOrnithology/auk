@@ -14,6 +14,19 @@
 - fix auk_observer() filters returning no checklists from current
   sampling event files, which use the obsr observer ID prefix (PR
   [\#100](https://github.com/CornellLabofOrnithology/auk/issues/100))
+- fix auk_time() excluding checklists started exactly at the end of the
+  time range, e.g. 09:00 with `start_time = c("06:00", "09:00")` (PR
+  [\#101](https://github.com/CornellLabofOrnithology/auk/issues/101))
+- fix auk_last_edited() excluding records edited on the last day of the
+  date range (PR
+  [\#101](https://github.com/CornellLabofOrnithology/auk/issues/101))
+- fix filter_repeat_visits() making the first closure period one day
+  shorter than `n_days` (PR
+  [\#101](https://github.com/CornellLabofOrnithology/auk/issues/101))
+- fix auk_unique() not checking protocol when flagging
+  effort_disagreement in current EBD files, which name the column
+  “PROTOCOL NAME” (PR
+  [\#101](https://github.com/CornellLabofOrnithology/auk/issues/101))
 - remove auk_clean(), which has been deprecated since 0.3.0
 
 ## auk 0.10.0

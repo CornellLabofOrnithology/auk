@@ -47,19 +47,36 @@
 <h2 id="bugs">Bugs?<a class="anchor" aria-label="anchor" href="#bugs"></a></h2>
 <ul><li>Submit an issue on the Issues page <a href="https://github.com/CornellLabofOrnithology/auk/issues" class="external-link">here</a>
 </li>
+<li>Please include a minimal reproducible example, ideally using the sample data bundled with the package (e.g. <code>system.file("extdata/ebd-sample.txt", package = "auk")</code>)</li>
 </ul></div>
 <div class="section level2">
 <h2 id="code-contributions">Code contributions<a class="anchor" aria-label="anchor" href="#code-contributions"></a></h2>
-<ul><li>Fork this repo to your GitHub account</li>
+<ul><li>For anything beyond a small, focused bug fix, please open an issue to discuss the change before starting work on a pull request</li>
+<li>Fork this repo to your GitHub account</li>
 <li>Clone your version on your account down to your machine from your account, e.g,. <code>git clone https://github.com/&lt;yourgithubusername&gt;/auk.git</code>
 </li>
 <li>Make sure to track progress upstream (i.e., on our version of <code>auk</code> at <code>CornellLabofOrnithology/auk</code>) by doing <code>git remote add upstream https://github.com/CornellLabofOrnithology/auk.git</code>. Before making changes make sure to pull changes in from upstream by doing either <code>git fetch upstream</code> then merge later or <code>git pull upstream</code> to fetch and merge in one step</li>
 <li>Make your changes (bonus points for making changes on a new branch)</li>
-<li>If you alter package functionality at all (e.g., the code itself, not just documentation), please do write some tests to cover the new functionality</li>
+<li>If you alter package functionality at all (e.g., the code itself, not just documentation), please do write some tests to cover the new functionality. Bug fixes should include a test that fails without the fix</li>
+<li>Format R code with <a href="https://posit-dev.github.io/air/" class="external-link">air</a> (<code>air format .</code>), lint with <a href="https://jarl.etiennebacher.com/" class="external-link">jarl</a> (<code>jarl check R/</code>), and add a bullet to <code>NEWS.md</code> describing user-facing changes</li>
 <li>Push up to your account</li>
 <li>Submit a pull request to home base at <code>CornellLabofOrnithology/auk</code>
 </li>
-</ul><div class="section level3">
+</ul></div>
+<div class="section level2">
+<h2 id="ai-assisted-contributions">AI-assisted contributions<a class="anchor" aria-label="anchor" href="#ai-assisted-contributions"></a></h2>
+<p>You’re welcome to use AI tools (e.g. coding assistants or agents) when contributing to <code>auk</code>, provided that:</p>
+<ul><li>
+<strong>A human is responsible for the contribution.</strong> You must have read, understood, and tested everything you submit, and be able to explain and discuss the changes in your own words during review. You are accountable for the contribution exactly as if you had written it yourself.</li>
+<li>
+<strong>AI use is disclosed.</strong> State in the pull request or issue which tools you used and for what, e.g. “Claude Code identified the bug and drafted the fix and tests; I reviewed and tested them”. An <code>Assisted-by:</code> or <code>Co-Authored-By:</code> commit trailer is also fine.</li>
+<li>
+<strong>No autonomous submissions.</strong> Issues, pull requests, and review comments must not be opened or posted by an AI agent without a human reviewing them first. Please don’t use agents to sweep through many repositories submitting fixes.</li>
+<li>
+<strong>Changes are focused and justified.</strong> Bug fixes should describe the problem with a reproducible example and include a test that fails without the fix. Avoid unrelated refactoring, reformatting, or speculative changes.</li>
+</ul><p>Reviewing a pull request takes maintainer time, so a contribution should be worth more to the project than the effort needed to review it. Pull requests that appear to be unreviewed AI output, or that would cost more to review than they are worth, may be closed without detailed review.</p>
+<p>These guidelines are adapted from the <a href="https://llvm.org/docs/AIToolPolicy.html" class="external-link">LLVM AI Tool Use Policy</a>.</p>
+<div class="section level3">
 <h3 id="thanks-for-contributing">Thanks for contributing!<a class="anchor" aria-label="anchor" href="#thanks-for-contributing"></a></h3>
 </div>
 </div>

@@ -20,8 +20,8 @@ auk_unique(
   species_id = "scientific_name",
   observer_id = "observer_id",
   checklists_only = FALSE,
-  effort_cols = c("duration_minutes", "effort_distance_km", "protocol_type",
-    "all_species_reported")
+  effort_cols = c("duration_minutes", "effort_distance_km", "protocol_name",
+    "protocol_type", "all_species_reported")
 )
 ```
 

@@ -55,7 +55,7 @@ Other objects:
 f <- system.file("extdata/zerofill-ex_sampling.txt", package = "auk")
 auk_sampling(f)
 #> Input 
-#>   Sampling events: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/Rtmpe8RxVe/temp_libpath1068022f998fd/auk/extdata/zerofill-ex_sampling.txt 
+#>   Sampling events: /private/var/folders/wf/957fnnnd127fsdkxc1dtmc2m0000gp/T/RtmpQZT7UR/temp_libpath16814eff977b/auk/extdata/zerofill-ex_sampling.txt 
 #> 
 #> Output 
 #>   Filters not executed

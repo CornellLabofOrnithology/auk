@@ -12,6 +12,7 @@ devtools::build_readme()
 pkgdown::check_pkgdown()
 pkgdown::build_site()
 unlink(c("docs/CLAUDE.md", "docs/CLAUDE.html"))
+unlink(c("docs/AGENTS.md", "docs/AGENTS.html"))
 
 # checks
 devtools::check()

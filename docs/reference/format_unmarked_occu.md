@@ -126,21 +126,21 @@ if (requireNamespace("unmarked", quietly = TRUE)) {
 }
 #> unmarkedFrame Object
 #> 
-#> 70 sites
+#> 68 sites
 #> Maximum number of observations per site: 10 
-#> Mean number of observations per site: 3.7 
+#> Mean number of observations per site: 3.72 
 #> Sites with at least one detection: 39 
 #> 
 #> Tabulation of y observations:
 #> FALSE  TRUE  <NA> 
-#>   176    83   441 
+#>   173    80   427 
 #> 
 #> Site-level covariates:
 #>     latitude       longitude    
 #>  Min.   :1.206   Min.   :103.7  
-#>  1st Qu.:1.307   1st Qu.:103.7  
+#>  1st Qu.:1.302   1st Qu.:103.7  
 #>  Median :1.337   Median :103.8  
-#>  Mean   :1.335   Mean   :103.8  
+#>  Mean   :1.334   Mean   :103.8  
 #>  3rd Qu.:1.354   3rd Qu.:103.9  
 #>  Max.   :1.446   Max.   :104.0  
 #> 
@@ -149,10 +149,10 @@ if (requireNamespace("unmarked", quietly = TRUE)) {
 #>  Min.   : 0.100     Min.   :  1.00  
 #>  1st Qu.: 0.200     1st Qu.: 15.00  
 #>  Median : 1.000     Median : 30.00  
-#>  Mean   : 1.439     Mean   : 66.96  
-#>  3rd Qu.: 2.000     3rd Qu.: 88.75  
+#>  Mean   : 1.468     Mean   : 67.48  
+#>  3rd Qu.: 2.000     3rd Qu.: 90.00  
 #>  Max.   :10.000     Max.   :480.00  
-#>  NAs    :618        NAs    :618     
+#>  NAs    :601        NAs    :601     
 
 # this function can also be used for abundance modeling
 abd <- ebd_zf |>
@@ -178,22 +178,22 @@ if (requireNamespace("unmarked", quietly = TRUE)) {
 }
 #> unmarkedFrame Object
 #> 
-#> 69 sites
+#> 67 sites
 #> Maximum number of observations per site: 10 
-#> Mean number of observations per site: 3.72 
+#> Mean number of observations per site: 3.75 
 #> Sites with at least one detection: 38 
 #> 
 #> Tabulation of y observations:
 #>    0    1    2    3    4    5    6    7    9   10 <NA> 
-#>  175   41   17    7    5    6    2    1    1    2  433 
+#>  167   41   19    7    5    6    2    1    1    2  419 
 #> 
 #> Site-level covariates:
 #>     latitude       longitude    
 #>  Min.   :1.206   Min.   :103.7  
-#>  1st Qu.:1.305   1st Qu.:103.7  
+#>  1st Qu.:1.302   1st Qu.:103.7  
 #>  Median :1.337   Median :103.8  
-#>  Mean   :1.334   Mean   :103.8  
-#>  3rd Qu.:1.354   3rd Qu.:103.9  
+#>  Mean   :1.333   Mean   :103.8  
+#>  3rd Qu.:1.353   3rd Qu.:103.9  
 #>  Max.   :1.446   Max.   :104.0  
 #> 
 #> Observation-level covariates:
@@ -201,8 +201,8 @@ if (requireNamespace("unmarked", quietly = TRUE)) {
 #>  Min.   : 0.100     Min.   :  1.00  
 #>  1st Qu.: 0.200     1st Qu.: 15.00  
 #>  Median : 1.000     Median : 30.00  
-#>  Mean   : 1.429     Mean   : 66.31  
-#>  3rd Qu.: 2.000     3rd Qu.: 85.00  
+#>  Mean   : 1.444     Mean   : 66.03  
+#>  3rd Qu.: 2.000     3rd Qu.: 82.50  
 #>  Max.   :10.000     Max.   :480.00  
-#>  NAs    :609        NAs    :609     
+#>  NAs    :591        NAs    :591     
 ```
