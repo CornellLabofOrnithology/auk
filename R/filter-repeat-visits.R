@@ -135,12 +135,12 @@ filter_repeat_visits <- function(
     if (!missing(n_days)) {
       yday <- format(as.Date(x[[date_var]]), "%j")
       yday <- as.integer(yday)
-      day_idx <- (yday - min(yday) + 1) %/% n_days
+      day_idx <- (yday - min(yday)) %/% n_days
       x$closure_id <- paste(x$closure_id, day_idx, sep = "-")
     }
   } else {
     x$closure_id <- as.integer(as.Date(x[[date_var]]))
-    x$closure_id <- x$closure_id - min(x$closure_id) + 1
+    x$closure_id <- x$closure_id - min(x$closure_id)
     x$closure_id <- x$closure_id %/% n_days
   }
 

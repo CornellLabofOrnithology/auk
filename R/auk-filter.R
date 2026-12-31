@@ -538,9 +538,14 @@ awk_translate <- function(filters, col_idx, sep, select) {
   if (length(filters$time) == 0) {
     filter_strings$time <- ""
   } else {
+    # start times are stored as HH:MM:SS, only compare HH:MM so that
+    # checklists started at the end of the range are included
     idx <- col_idx$index[col_idx$id == "time"]
     condition <- str_interp(
-      "$${idx} >= \"${mn}\" && $${idx} <= \"${mx}\"",
+      paste0(
+        "substr($${idx}, 1, 5) >= \"${mn}\" && ",
+        "substr($${idx}, 1, 5) <= \"${mx}\""
+      ),
       list(idx = idx, mn = filters$time[1], mx = filters$time[2])
     )
     filter_strings$time <- str_interp(awk_if, list(condition = condition))
@@ -549,9 +554,14 @@ awk_translate <- function(filters, col_idx, sep, select) {
   if (length(filters$last_edited) == 0) {
     filter_strings$last_edited <- ""
   } else {
+    # last edited dates include a time, only compare the date so that
+    # records edited on the last day of the range are included
     idx <- col_idx$index[col_idx$id == "last_edited"]
     condition <- str_interp(
-      "$${idx} >= \"${mn}\" && $${idx} <= \"${mx}\"",
+      paste0(
+        "substr($${idx}, 1, 10) >= \"${mn}\" && ",
+        "substr($${idx}, 1, 10) <= \"${mx}\""
+      ),
       list(idx = idx, mn = filters$last_edited[1], mx = filters$last_edited[2])
     )
     filter_strings$last_edited <- str_interp(
